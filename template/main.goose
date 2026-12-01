@@ -1,5 +1,7 @@
 import os;
 
+import aoc_lib from "../lib"
+
 fn part1(input: u8[:]) -> i64 {
     return 0;
 }

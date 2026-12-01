@@ -1,32 +1,22 @@
 import os;
 import dictionary;
-import array;
+import aoc_lib from "../lib";
+
+struct Count {
+    key: i64,
+    value: i64
+}
 
 fn part1(input: u8[:]) -> i64 {
     var counts = dictionary<i64, i64> {};
     for line in input.split('\n') {
         counts.update(parse_int(line.trim()), 1) { it += 1; };
     } 
-    let largest: i64[..3] = [];
-    let largest_id: i64[..3] = [];
-    counts.each() { id, count => block {
-        if largest.len == largest.cap {
-            if count < largest[largest.len-1] {
-                break;
-            }
-            largest.pop();
-            largest_id.pop();
-        }
-        var index = find_index(largest) { it < count };
-        if index == -1 {
-            largest.push(count);
-            largest_id.push(id);
-        } else {
-            largest.insert_at(index, count);
-            largest_id.insert_at(index, id);
-        }
-    }}
-    return largest_id.fold(1) { a, b => a * b };
+    let largest = first_n(
+        iter_dict<i64,i64,Count>(counts),
+        3
+    ) { a, b => a.value > b.value };
+    return largest.fold(1) { a, b => a * b.key };
 }
 
 fn part2(input: u8[:]) -> i64 {
@@ -34,26 +24,11 @@ fn part2(input: u8[:]) -> i64 {
     for line in input.split('\n') {
         counts.update(parse_int(line.trim()), 1) { it += 1; };
     } 
-    let largest: i64[..3] = [];
-    let largest_id: i64[..3] = [];
-    counts.each() { id, count => block {
-        if largest.len == largest.cap {
-            if count > largest[largest.len-1] {
-                break;
-            }
-            largest.pop();
-            largest_id.pop();
-        }
-        var index = find_index(largest) { it > count };
-        if index == -1 {
-            largest.push(count);
-            largest_id.push(id);
-        } else {
-            largest.insert_at(index, count);
-            largest_id.insert_at(index, id);
-        }
-    }}
-    return largest_id.fold(1) { a, b => a * b };
+    let smallest = first_n(
+        iter_dict<i64,i64,Count>(counts),
+        3
+    ) { a, b => a.value < b.value };
+    return smallest.fold(1) { a, b => a * b.key };
 }
 
 fn main() {
