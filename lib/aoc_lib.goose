@@ -27,3 +27,20 @@ fn first_n<N, F: fn(N,N) -> bool>(array: N[:], cap: u64) -> N[] {
     }
     return top;
 }
+
+// maps the input to a 2d array
+fn map_to_grid(input: u8[:]) -> const u8[:][], i64, i64 {
+    let grid: (const u8[:])[>..] = [];
+    var w = -1;
+    var h = 0;
+    for line in input.split('\n') {
+        grid.push(line);
+        h++;
+        if w == -1 {
+            w = line.len;
+        } else {
+            assert(w == line.len);
+        }
+    }
+    return grid, w, h;
+}
